@@ -1,0 +1,243 @@
+
+media:
+  - name: photos
+    label: Photos du club
+    input: images
+    output: /images
+  - name: logos
+    label: Logos et ressources
+    input: assets
+    output: /assets
+
+content:
+  - name: pages
+    label: Pages du site
+    type: collection
+    path: content/pages
+    filename: "{primary}.md"
+    view:
+      primary: title
+      fields: [title, description]
+    fields:
+      - name: title
+        label: Nom de la page
+        type: string
+        required: true
+      - name: description
+        label: Description pour Google
+        type: text
+      - name: sections
+        label: Sections de la page
+        type: block
+        list: true
+        blocks:
+          - name: hero
+            label: Grande bannière
+            fields:
+              - name: heading
+                label: Grand titre
+                type: string
+              - name: subtitle
+                label: Texte de présentation
+                type: text
+              - name: image
+                label: Photo de fond
+                type: image
+                options:
+                  media: photos
+              - name: button_text
+                label: Texte du bouton
+                type: string
+              - name: button_link
+                label: Lien du bouton
+                type: string
+          - name: text
+            label: Bloc de texte
+            fields:
+              - name: heading
+                label: Titre
+                type: string
+              - name: body
+                label: Texte
+                type: rich-text
+          - name: image
+            label: Image avec légende
+            fields:
+              - name: image
+                label: Photo
+                type: image
+                options:
+                  media: photos
+              - name: caption
+                label: Légende
+                type: text
+          - name: gallery
+            label: Galerie photos
+            fields:
+              - name: heading
+                label: Titre de la galerie
+                type: string
+              - name: images
+                label: Photos
+                type: image
+                list: true
+                options:
+                  media: photos
+          - name: features
+            label: Cartes et informations
+            fields:
+              - name: heading
+                label: Titre de la section
+                type: string
+              - name: cards
+                label: Cartes
+                type: object
+                list: true
+                fields:
+                  - name: title
+                    label: Titre
+                    type: string
+                  - name: text
+                    label: Description
+                    type: text
+                  - name: image
+                    label: Photo
+                    type: image
+                    options:
+                      media: photos
+          - name: cta
+            label: Bandeau avec bouton
+            fields:
+              - name: heading
+                label: Titre
+                type: string
+              - name: text
+                label: Texte
+                type: text
+              - name: button_text
+                label: Texte du bouton
+                type: string
+              - name: button_link
+                label: Lien du bouton
+                type: string
+
+  - name: posts
+    label: Presse & Actualités
+    type: collection
+    path: content/posts
+    filename: "{primary}.md"
+    view:
+      primary: title
+      fields: [title, date, cover]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Titre de l'article
+        type: string
+        required: true
+      - name: date
+        label: Date de publication
+        type: date
+      - name: cover
+        label: Photo principale
+        type: image
+        options:
+          media: photos
+      - name: excerpt
+        label: Résumé
+        type: text
+      - name: body
+        label: Contenu de l'article
+        type: rich-text
+
+  - name: site
+    label: Informations générales
+    type: file
+    path: data/site.yml
+    fields:
+      - name: club_name
+        label: Nom du club
+        type: string
+      - name: slogan
+        label: Slogan
+        type: string
+      - name: email
+        label: Adresse e-mail
+        type: string
+      - name: phone
+        label: Téléphone
+        type: string
+      - name: address
+        label: Adresse
+        type: text
+      - name: instagram
+        label: Instagram
+        type: string
+      - name: facebook
+        label: Facebook
+        type: string
+      - name: logo
+        label: Logo du club
+        type: image
+        options:
+          media: logos
+      - name: footer_text
+        label: Texte du pied de page
+        type: text
+
+  - name: design
+    label: Design général
+    type: file
+    path: data/design.yml
+    fields:
+      - name: primary_color
+        label: Couleur principale
+        type: string
+      - name: secondary_color
+        label: Couleur secondaire
+        type: string
+      - name: accent_color
+        label: Couleur d'accentuation
+        type: string
+      - name: background_color
+        label: Couleur de fond
+        type: string
+      - name: text_color
+        label: Couleur du texte
+        type: string
+      - name: heading_font
+        label: Police des titres
+        type: string
+      - name: body_font
+        label: Police des textes
+        type: string
+      - name: button_style
+        label: Style des boutons
+        type: select
+        options:
+          values:
+            - Arrondi
+            - Carré
+            - Pilule
+      - name: content_width
+        label: Largeur du contenu
+        type: select
+        options:
+          values:
+            - Étroit
+            - Normal
+            - Large
+      - name: header_style
+        label: Style du menu
+        type: select
+        options:
+          values:
+            - Classique
+            - Transparent
+            - Compact
+
+settings:
+  content:
+    merge: true
