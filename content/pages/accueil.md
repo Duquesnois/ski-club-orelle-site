@@ -5,7 +5,7 @@ description: >-
   entraînements, compétitions, stages et actualités. Passion, progression et
   esprit d’équipe.
 sections:
-  - heading: "\tLA MONTAGNE. NOTRE TERRAIN."
+  - heading: "\tLA MONTAGNE. NOTRE ."
     subtitle: >-
       Passion du ski, progression et esprit d'équipe. Un club où chaque jeune
       peut apprendre, progresser et vivre pleinement sa passion de la montagne.
