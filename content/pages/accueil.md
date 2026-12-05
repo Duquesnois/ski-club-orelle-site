@@ -5,11 +5,12 @@ description: >-
   entraînements, compétitions, stages et actualités. Passion, progression et
   esprit d’équipe.
 sections:
-  - heading: "\tLA MONTAGNE. NOTRE ."
+  - heading: LA MONTAGNE. NOTRE TERRAIN.
     subtitle: >-
       Passion du ski, progression et esprit d'équipe. Un club où chaque jeune
       peut apprendre, progresser et vivre pleinement sa passion de la montagne.
-    image: /images/IMG_6626.jpeg
+    image: /images/IMG_6630.jpeg
+    image_alt: Jeunes skieurs du club réunis sur les pistes d’Orelle.
     button_text: S'inscrire au club
     button_link: "inscriptions.html "
     _block: hero

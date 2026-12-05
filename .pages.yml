@@ -45,6 +45,9 @@ content:
                 type: image
                 options:
                   media: photos
+              - name: image_alt
+                label: Description de la photo
+                type: text
               - name: button_text
                 label: Texte du bouton
                 type: string

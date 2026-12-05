@@ -1,0 +1,10 @@
+primary_color: "#143db1"
+secondary_color: "#0b1d52"
+accent_color: "#9da901"
+background_color: "#ffffff"
+text_color: "#10204a"
+heading_font: Barlow Condensed
+body_font: Inter
+button_style: Arrondi
+content_width: Normal
+header_style: Classique
