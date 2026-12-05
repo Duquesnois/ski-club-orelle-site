@@ -94,12 +94,11 @@ if (home.description) index = index.replace(/<meta name="description" content="[
 
 let press = await read(path.join(root, 'presse.html'));
 const published = posts.filter((post) => !post.draft);
-if (published.length) {
-  const cards = published.map((post) => `<article class="news-card"><a href="${url(post._slug)}.html">${post.cover ? `<img src="${url(post.cover)}" alt="${esc(post.title || '')}" loading="lazy">` : ''}<div class="tag">ACTUALITÉS</div><h3>${esc(post.title || '')}</h3><p>${esc(post.excerpt || '')}</p>${post.date ? `<time datetime="${esc(post.date)}">${esc(post.date)}</time>` : ''}</a></article>`).join('');
-  press = replace(press, /<div class="news-grid">[\s\S]*?<\/div><p class="news-admin-hint">[\s\S]*?<\/p>/, `<div class="news-grid">${cards}</div>`, 'liste presse');
-  if (pressPage?.title) press = press.replace(/<title>[^<]*<\/title>/, `<title>${esc(pressPage.title)} — ${esc(siteSettings.club_name || 'Ski Club Alpin d’Orelle')}</title>`);
-  if (pressPage?.description) press = press.replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(pressPage.description)}">`);
-}
+const cards = published.map((post) => `<article class="news-card"><a href="${url(post._slug)}.html">${post.cover ? `<img src="${url(post.cover)}" alt="${esc(post.title || '')}" loading="lazy">` : ''}<div class="tag">ACTUALITÉS</div><h3>${esc(post.title || '')}</h3><p>${esc(post.excerpt || '')}</p>${post.date ? `<time datetime="${esc(post.date)}">${esc(post.date)}</time>` : ''}</a></article>`).join('');
+const emptyNews = '<p class="news-empty">Aucune actualité publiée pour le moment.</p>';
+press = replace(press, /<div class="news-grid">[\s\S]*?<\/div><p class="news-admin-hint">[\s\S]*?<\/p>/, `<div class="news-grid">${cards || emptyNews}</div>`, 'liste presse');
+if (pressPage?.title) press = press.replace(/<title>[^<]*<\/title>/, `<title>${esc(pressPage.title)} — ${esc(siteSettings.club_name || 'Ski Club Alpin d’Orelle')}</title>`);
+if (pressPage?.description) press = press.replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(pressPage.description)}">`);
 
 await fs.writeFile(path.join(out, 'index.html'), index);
 await fs.writeFile(path.join(out, 'presse.html'), press);
