@@ -73,3 +73,15 @@ footer{background:#050c14;color:#8fa1b3;padding:26px 8vw;display:flex;justify-co
 .partner-6 .partner-logo{width:48px;height:48px;border-radius:50%}
 .partner-name{font-size:12px}
 @media(max-width:700px){.partner{gap:7px;min-height:48px;padding:5px 10px 5px 6px}.partner-logo{width:72px;height:32px}.partner-1 .partner-logo{width:64px}.partner-3 .partner-logo{width:86px}.partner-4 .partner-logo{width:72px}.partner-5 .partner-logo{width:44px}.partner-6 .partner-logo{width:38px;height:38px}.partner-name{font-size:11px}}
+
+/* Logos plus lisibles dans le bandeau partenaires */
+.partner{position:relative;min-height:68px;padding:7px 14px;gap:0}
+.partner-logo{width:112px;height:48px;max-width:none;flex:0 0 auto;object-fit:contain;background:transparent}
+.partner-1 .partner-logo{width:100px;height:44px}
+.partner-2 .partner-logo{width:118px}
+.partner-3 .partner-logo{width:132px}
+.partner-4 .partner-logo{width:116px}
+.partner-5 .partner-logo{width:52px;height:56px}
+.partner-6 .partner-logo{width:56px;height:56px}
+.partner-name{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:700px){.partner{min-height:58px;padding:5px 9px}.partner-logo{width:94px;height:42px}.partner-1 .partner-logo{width:88px;height:40px}.partner-2 .partner-logo{width:98px}.partner-3 .partner-logo{width:110px}.partner-4 .partner-logo{width:96px}.partner-5 .partner-logo{width:44px;height:48px}.partner-6 .partner-logo{width:48px;height:48px}}
