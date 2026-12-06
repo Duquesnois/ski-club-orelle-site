@@ -124,6 +124,8 @@ await write(path.join(out, 'style.css'), css);
 
 const phoneDigits = String(siteSettings.phone || '').replace(/\D/g, '');
 const phoneLink = phoneDigits.startsWith('0') ? `+33${phoneDigits.slice(1)}` : phoneDigits;
+const partnerNames = (siteSettings.partners || []).filter((name) => String(name).trim());
+const partnerStrip = partnerNames.length ? `<section class="partner-strip" aria-label="Nos partenaires"><div class="partner-strip-inner"><p>Nos partenaires</p><ul>${partnerNames.map((name) => `<li>${esc(name)}</li>`).join('')}</ul></div></section>` : '';
 for (const name of await fs.readdir(out)) {
   if (!name.endsWith('.html')) continue;
   const file = path.join(out, name);
@@ -135,6 +137,7 @@ for (const name of await fs.readdir(out)) {
   if (phoneLink) html = html.replaceAll('tel:+33479567411', `tel:${url(phoneLink)}`);
   if (siteSettings.footer_text) html = html.replaceAll('Plaisir • Progression • Passion', esc(siteSettings.footer_text));
   if (siteSettings.instagram) html = html.replaceAll('https://www.instagram.com/', url(siteSettings.instagram));
+  if (partnerStrip && !html.includes('class="partner-strip"')) html = html.replace(/<footer\b/, `${partnerStrip}<footer`);
   await write(file, html);
 }
 console.log(`Site généré dans dist/ (${published.length} actualité(s) publiée(s)).`);
