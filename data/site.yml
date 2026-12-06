@@ -14,3 +14,11 @@ partners:
   - STOR
   - Commune d’Orelle
   - Orelle Sport
+
+partner_logos:
+  ESF: /assets/partners/esf-orelle.svg
+  Worden: /assets/partners/worden.svg
+  Carré neige: /assets/partners/carre-neige.svg
+  STOR: /assets/partners/stor.svg
+  Commune d’Orelle: /assets/partners/orelle.svg
+  Orelle Sport: /assets/partners/orelle-sport.svg
