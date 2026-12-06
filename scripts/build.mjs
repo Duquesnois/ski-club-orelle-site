@@ -125,8 +125,12 @@ await write(path.join(out, 'style.css'), css);
 const phoneDigits = String(siteSettings.phone || '').replace(/\D/g, '');
 const phoneLink = phoneDigits.startsWith('0') ? `+33${phoneDigits.slice(1)}` : phoneDigits;
 const partnerNames = (siteSettings.partners || []).filter((name) => String(name).trim());
-const partnerCodes = ['ESF', 'W', 'CN', 'STOR', 'CO', 'OS'];
-const partnerBadges = partnerNames.map((name, index) => `<li class="partner partner-${index + 1}"><span class="partner-mark" aria-hidden="true">${partnerCodes[index] || esc(String(name).slice(0, 2).toUpperCase())}</span><span class="partner-name">${esc(name)}</span></li>`).join('');
+const partnerLogos = siteSettings.partner_logos || {};
+const partnerBadges = partnerNames.map((name, index) => {
+  const logo = partnerLogos[name];
+  const logoHtml = logo ? `<img class="partner-logo" src="${url(logo)}" alt="${esc(name)}" loading="lazy">` : `<span class="partner-mark" aria-hidden="true">${esc(String(name).slice(0, 2).toUpperCase())}</span>`;
+  return `<li class="partner partner-${index + 1}">${logoHtml}<span class="partner-name">${esc(name)}</span></li>`;
+}).join('');
 const partnerStrip = partnerNames.length ? `<section class="partner-strip" aria-label="Nos partenaires"><div class="partner-strip-inner"><p>Nos partenaires</p><div class="partner-marquee"><div class="partner-track"><ul>${partnerBadges}</ul><ul aria-hidden="true">${partnerBadges}</ul></div></div></div></section>` : '';
 for (const name of await fs.readdir(out)) {
   if (!name.endsWith('.html')) continue;
