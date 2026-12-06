@@ -1,11 +1,11 @@
 ---
-title: "Orelle Fest’ : rendez-vous le 1er mai 2027 pour la 3e édition"
+title: "Orelle Fest’ : rendez-vous les 1er et 2 mai 2027 pour la 3e édition"
 date: 2026-12-06
-excerpt: "L’événement revient le 1er mai 2027 pour sa troisième édition. Les informations pratiques et le programme seront communiqués prochainement."
+excerpt: "La troisième édition de l’Orelle Fest’ aura lieu les 1er et 2 mai 2027 à Plan Bouchet. Deux jours de ski de printemps, de défis sportifs et d’animations."
 ---
 
-Le Ski Club d’Orelle vous donne rendez-vous le **1er mai 2027** pour la troisième édition de son événement de printemps.
+Le Ski Club d’Orelle vous donne rendez-vous les **1er et 2 mai 2027** à Plan Bouchet pour la troisième édition de l’Orelle Fest’.
 
-Nous préparons cette nouvelle édition. Le programme et les informations pratiques seront publiés ici dès qu’ils seront confirmés.
+Au programme annoncé : sprint rando, géant chronométré, Big Air et waterslide, ainsi qu’un rassemblement monoski, des DJ sets, des animations, un barbecue et des soirées au village. Déguisements vivement conseillés !
 
-<a href="https://alpswhatson.com/events/e-3033250bbbf6c5" target="_blank" rel="noopener noreferrer">Voir le calendrier de l’événement →</a>
+<a href="https://www.les3vallees.com/fr/news/orelle-fest" target="_blank" rel="noopener noreferrer">Voir la présentation officielle de l’Orelle Fest’ →</a>
