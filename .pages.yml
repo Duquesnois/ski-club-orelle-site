@@ -189,6 +189,10 @@ content:
       - name: footer_text
         label: Texte du pied de page
         type: text
+      - name: partners
+        label: Partenaires affichés sur toutes les pages
+        type: string
+        list: true
 
   - name: design
     label: Design général
