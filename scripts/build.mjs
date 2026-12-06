@@ -128,7 +128,7 @@ const partnerNames = (siteSettings.partners || []).filter((name) => String(name)
 const partnerLogos = siteSettings.partner_logos || {};
 const partnerBadges = partnerNames.map((name, index) => {
   const logo = partnerLogos[name];
-  const logoHtml = logo ? `<img class="partner-logo" src="${url(logo)}" alt="${esc(name)}" loading="lazy">` : `<span class="partner-mark" aria-hidden="true">${esc(String(name).slice(0, 2).toUpperCase())}</span>`;
+  const logoHtml = logo ? `<img class="partner-logo" src="${url(logo)}" alt="${esc(name)}" loading="eager" decoding="async">` : `<span class="partner-mark" aria-hidden="true">${esc(String(name).slice(0, 2).toUpperCase())}</span>`;
   return `<li class="partner partner-${index + 1}">${logoHtml}<span class="partner-name">${esc(name)}</span></li>`;
 }).join('');
 const partnerStrip = partnerNames.length ? `<section class="partner-strip" aria-label="Nos partenaires"><div class="partner-strip-inner"><p>Nos partenaires</p><div class="partner-marquee"><div class="partner-track"><ul>${partnerBadges}</ul><ul aria-hidden="true">${partnerBadges}</ul></div></div></div></section>` : '';
